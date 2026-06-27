@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:  #0f1117;
+  --sur: #1a1d27;
+  --su2: #22263a;
+  --bor: #2e3349;
+  --txt: #e8eaf0;
+  --mut: #7b82a0;
+  --ju:  #7c6ef0;
+  --juS: rgba(124,110,240,.16);
+  --da:  #29c88a;
+  --daS: rgba(41,200,138,.16);
+  --wa:  #f59e42;
+  --waS: rgba(245,158,66,.14);
+  --re:  #f26b6b;
+  --reS: rgba(242,107,107,.14);
+  --gr:  #29c88a;
+  --grS: rgba(41,200,138,.14);
+  --ac:  #7c6ef0;
+  --r:   14px;
+  --r2:  8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--bg);
+  color: var(--txt);
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  min-height: 100vh;
+}
+
+.mono { font-family: 'DM Mono', monospace; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bor); border-radius: 2px; }
+
+/* inputs */
+.fi, .fs {
+  width: 100%;
+  background: var(--su2);
+  border: 1px solid var(--bor);
+  border-radius: var(--r2);
+  color: var(--txt);
+  padding: 9px 11px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  box-sizing: border-box;
+}
+.fi:focus, .fs:focus { border-color: var(--ac); }
+
+.ninput {
+  background: var(--su2);
+  border: 1px solid var(--bor);
+  border-radius: var(--r2);
+  color: var(--txt);
+  padding: 5px 8px;
+  font-size: 12px;
+  font-family: 'DM Mono', monospace;
+  text-align: right;
+  outline: none;
+}
+.ninput:focus { border-color: var(--ac); }
+
+.vinput {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--txt);
+}
+.vinput:focus { background: var(--su2); outline: none; border-color: var(--ac); }
+
+/* overlay/modal */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  z-index: 200;
+  align-items: flex-end;
+  justify-content: center;
+}
+.overlay.open { display: flex; }
+
+/* table */
+table { width: 100%; border-collapse: collapse; min-width: 480px; }
+thead th {
+  background: var(--su2);
+  padding: 7px 10px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--mut);
+  border-bottom: 1px solid var(--bor);
+  white-space: nowrap;
+}
+tbody td { padding: 8px 10px; border-bottom: 1px solid var(--bor); vertical-align: middle; font-size: 13px; }
+tbody tr:last-child td { border-bottom: none; }
+tr.grp td { background: var(--su2); padding: 4px 10px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--mut); border-top: 1px solid var(--bor); }
+tr.ft td  { background: var(--su2); padding: 7px 10px; font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 600; }
+tr.ft2 td { background: var(--su2); padding: 8px 10px; font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 700; border-top: 2px solid var(--bor); }
+tr.pago-row td { opacity: .35; }
+
+.badge { display: inline-flex; padding: 2px 7px; border-radius: 20px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.chip  { font-size: 9px; padding: 1px 4px; border-radius: 3px; font-weight: 700; margin-left: 3px; vertical-align: middle; }
+.sbtn  { display: inline-flex; align-items: center; gap: 3px; padding: 3px 7px; border-radius: 20px; border: none; cursor: pointer; font-size: 10px; font-weight: 600; font-family: inherit; white-space: nowrap; }
+.sbtn:active { opacity: .7; }
+.parc-btn { padding: 2px 7px; border-radius: 20px; border: none; cursor: pointer; font-size: 10px; font-weight: 600; font-family: inherit; }
+.act-btn { background: none; border: none; color: var(--mut); cursor: pointer; font-size: 12px; padding: 2px 4px; }
+.act-btn:active { color: var(--txt); }
+.act-del:active { color: var(--re); }
+
+/* fat bar */
+.fat-bar-wrap { background: var(--su2); border-radius: 4px; height: 7px; overflow: hidden; margin-top: 3px; }
+.fat-bar { height: 100%; border-radius: 4px; }
+.fat-pdet { display: flex; justify-content: space-between; padding: 4px 0; font-size: 11px; border-bottom: 1px solid var(--bor); }
+.fat-pdet:last-child { border-bottom: none; }
